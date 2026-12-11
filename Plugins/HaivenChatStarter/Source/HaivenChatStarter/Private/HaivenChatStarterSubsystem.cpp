@@ -164,14 +164,14 @@ void UHaivenChatStarterSubsystem::HandleRealtimeClosed(const int32 Code, const F
 		FText::AsNumber(Code), FText::FromString(Reason)));
 }
 
-void UHaivenChatStarterSubsystem::HandleChatMessage(const FHaivenChatMessageV0& Message)
+void UHaivenChatStarterSubsystem::HandleChatMessage(const FHaivenChatMessage& Message)
 {
 	if (Message.ChannelId != ChannelId) return;
 	if (Panel && Haiven && HaivenChatStarter::ReconcileIncoming(*Panel, Message, Haiven->GetChatOutbox())) return;
 	Note(HaivenChatStarter::DescribeIncoming(Message));
 }
 
-void UHaivenChatStarterSubsystem::HandleChatTyping(const FHaivenChatTypingV0& Typing)
+void UHaivenChatStarterSubsystem::HandleChatTyping(const FHaivenChatTyping& Typing)
 {
 	if (Typing.ChannelId == ChannelId) Note(HaivenChatStarter::DescribeTyping(Typing));
 }

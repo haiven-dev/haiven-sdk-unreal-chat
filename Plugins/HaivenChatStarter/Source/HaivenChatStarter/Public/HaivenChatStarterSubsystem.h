@@ -47,10 +47,10 @@ private:
 	void HandleRealtimeClosed(int32 Code, const FString& Reason);
 
 	UFUNCTION()
-	void HandleChatMessage(const FHaivenChatMessageV0& Message);
+	void HandleChatMessage(const FHaivenChatMessage& Message);
 
 	UFUNCTION()
-	void HandleChatTyping(const FHaivenChatTypingV0& Typing);
+	void HandleChatTyping(const FHaivenChatTyping& Typing);
 
 	UFUNCTION()
 	void HandleOutgoingChat(const FHaivenOutgoingChatMessage& Message);

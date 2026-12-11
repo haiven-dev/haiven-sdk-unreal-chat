@@ -74,17 +74,17 @@ bool FHaivenChatStarterFixtureTest::RunTest(const FString& Parameters)
 	const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(FixtureText);
 	if (!TestTrue(TEXT("fixture is JSON"), FJsonSerializer::Deserialize(Reader, Fixture) && Fixture.IsValid())) return false;
 
-	FHaivenChatMessageV0 Message;
-	FHaivenChatTypingV0 Typing;
+	FHaivenChatMessage Message;
+	FHaivenChatTyping Typing;
 	FString Error;
 	TestTrue(TEXT("typed chat.message parser accepts the fixture"),
-		UHaivenBlueprintContracts::ParseChatMessageV0(JsonFor(Fixture->GetObjectField(TEXT("message"))), Message, Error));
+		UHaivenBlueprintContracts::ParseChatMessage(JsonFor(Fixture->GetObjectField(TEXT("message"))), Message, Error));
 	TestEqual(TEXT("typed incoming event is rendered"),
 		HaivenChatStarter::DescribeIncoming(Message).ToString(), FString(TEXT("Mina: hello from the fixture")));
 
 	Error.Reset();
 	TestTrue(TEXT("typed chat.typing parser accepts the fixture"),
-		UHaivenBlueprintContracts::ParseChatTypingV0(JsonFor(Fixture->GetObjectField(TEXT("typing"))), Typing, Error));
+		UHaivenBlueprintContracts::ParseChatTyping(JsonFor(Fixture->GetObjectField(TEXT("typing"))), Typing, Error));
 	TestEqual(TEXT("typed typing event is rendered"),
 		HaivenChatStarter::DescribeTyping(Typing).ToString(), FString(TEXT("user-7 is typing…")));
 
@@ -153,7 +153,7 @@ bool FHaivenChatStarterPanelTest::RunTest(const FString& Parameters)
 	Held.MessageId = TEXT("server-message-id");
 	Panel->SetOutboxLine(Held.ClientMessageId, HaivenChatStarter::DescribeOutgoing(Held));
 
-	FHaivenChatMessageV0 Released;
+	FHaivenChatMessage Released;
 	Released.ChannelId = Held.ChannelId;
 	Released.Id = Held.MessageId;
 	Released.bHasAuthor = true;

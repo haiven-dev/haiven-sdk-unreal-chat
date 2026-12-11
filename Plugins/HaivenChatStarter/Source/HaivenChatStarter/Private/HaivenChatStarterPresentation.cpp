@@ -19,7 +19,7 @@ namespace HaivenChatStarter
 		return NSLOCTEXT("HaivenChatStarter", "UnknownConnection", "unknown connection state");
 	}
 
-	FText DescribeIncoming(const FHaivenChatMessageV0& Message)
+	FText DescribeIncoming(const FHaivenChatMessage& Message)
 	{
 		FString Name = TEXT("someone");
 		if (Message.bHasAuthor)
@@ -30,7 +30,7 @@ namespace HaivenChatStarter
 			FText::FromString(Name), FText::FromString(Message.bHasContent ? Message.Content : TEXT("[no content]")));
 	}
 
-	FText DescribeTyping(const FHaivenChatTypingV0& Typing)
+	FText DescribeTyping(const FHaivenChatTyping& Typing)
 	{
 		const FString Who = Typing.bHasUserId ? Typing.UserId : TEXT("someone");
 		return FText::Format(
@@ -66,7 +66,7 @@ namespace HaivenChatStarter
 
 	bool ReconcileIncoming(
 		UHaivenChatStarterWidget& Panel,
-		const FHaivenChatMessageV0& Message,
+		const FHaivenChatMessage& Message,
 		const TArray<FHaivenOutgoingChatMessage>& Outbox)
 	{
 		for (const FHaivenOutgoingChatMessage& Outgoing : Outbox)
